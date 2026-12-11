@@ -28,6 +28,20 @@ Lists every bill in the selected period, one row per bill, with how it was paid 
 
 <Image src="/images/reports/01_sales_statement_detailed.png" alt="Sales Statement – Detailed" zoom={true} />
 
+### Print a bill
+
+Every row has a **Print** button. It opens **Bill Print Preview**, which shows the bill exactly as the customer's receipt:
+
+- **Header:** company name, country and phone number.
+- **Bill details:** Invoice No, Receipt #, Date, Time and Cashier.
+- **Items:** each item with Qty, Price and Total Amount.
+- **Totals:** Discount, Tax, Bill Amount and the payment method with the amount paid (for example Cash 35.00).
+- **Footer:** the receipt barcode, a QR code, the thank-you message and the number of items.
+
+From the preview you can **Print** the receipt again, **Download PDF**, **Download Excel**, or **Close** it. Use it to reprint a lost receipt for a customer or to check exactly what was billed.
+
+<Image src="/images/reports/13_bill_print_preview.png" alt="Bill Print Preview" zoom={true} />
+
 ## Best Selling
 
 Ranks items by quantity sold within each group, with the item’s share of its group’s sales.
@@ -61,6 +75,44 @@ Shows sales value per hour (Hour 0 to Hour 23) for each day. Switch to the chart
 | Hour 0 … Hour 23 | Sales value in that hour (Hour 0 = midnight to 1 am, Hour 13 = 1 pm to 2 pm). |
 
 <Image src="/images/reports/03_hourly_sales.png" alt="Hourly Sales" zoom={true} />
+
+### Chart view
+
+Click the chart icon (next to the table icon) to switch to a line chart. The chart adds up sales for **each hour across the whole date range**, from 0:00 to 23:00, so the peaks show the busiest hours of the day at a glance. In the example, most sales fall between 14:00 and 16:00.
+
+Hover over a point to see the exact amount for that hour. **Export** (top right of the chart) downloads the chart.
+
+<Image src="/images/reports/14_hourly_sales_chart.png" alt="Hourly Sales chart" zoom={true} />
+
+## Group Summary
+
+Total sales for each product group in the selected period, so you can see which groups bring in the most revenue.
+
+**Use it to:** compare product groups (for example Food Items against Drinks) and decide where to focus promotions or stock.
+
+**Filters:** From / To date, From / To location, From / To division.
+
+- **Table view** lists each group with its sales totals.
+- **Chart view** shows one bar per group. Taller bars are higher sales. Hover over a bar to see the exact amount, and use **Export** to download the chart.
+
+<Info>A bar without a label is a group with no description. Add a description to the group in Product Management › Groups to name it on the chart.</Info>
+
+<Image src="/images/reports/15_group_summary_chart.png" alt="Group Summary chart" zoom={true} />
+
+## Monthly Sales Report
+
+Net sales for each month of a year, from January to December.
+
+**Use it to:** follow the sales trend through the year and compare months.
+
+**Filters:** From / To location, From / To division and **Year**. There is no date range: choose the year instead.
+
+- **Table view** lists each month with its totals.
+- **Chart view** shows one bar per month. Hover over a bar to see the amount, and use **Export** to download the chart.
+
+<Info>A bar below 0 means returns or refunds in that month were higher than sales. In the example, November is slightly negative.</Info>
+
+<Image src="/images/reports/16_monthly_sales_chart.png" alt="Monthly Sales Report chart" zoom={true} />
 
 ## Sales By Date
 
@@ -192,8 +244,6 @@ Compares the cash the system expects with the cash counted (declared) for each d
 The SALES category also includes these reports. They use the same filters and tools:
 
 - **Service Staff Wise Sales Report:** sales per staff member.
-- **Group Summary:** sales per product group.
-- **Monthly Sales Report:** sales per month.
 - **Sales Statement – Summary:** bill totals summarised per day.
 - **Cash Statement:** cash sales and collections.
 - **Sales By Order Source – Summary:** sales per order source, for example dine-in, takeaway or delivery platforms.
