@@ -161,6 +161,24 @@
       ]
     },
     {
+      "group": "Reports",
+      "tab": "sales",
+      "pages": [
+        {
+          "title": "Overview",
+          "href": "/sales/reports/overview"
+        },
+        {
+          "title": "Sales Reports",
+          "href": "/sales/reports/sales_reports"
+        },
+        {
+          "title": "Customer Reports",
+          "href": "/sales/reports/customer_reports"
+        }
+      ]
+    },
+    {
       "group": "Purchase Management",
       "tab": "purchase",
       "pages": [

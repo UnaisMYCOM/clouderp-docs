@@ -1,0 +1,203 @@
+---
+title: Sales Reports
+description: What each Cloud ERP sales report shows and when to use it.
+---
+
+# Sales Reports
+
+Category: **SALES**. These reports cover bills, items, payments, cash and profit. The screenshots use sample data.
+
+## Sales Statement – Detailed
+
+Lists every bill in the selected period, one row per bill, with how it was paid and its totals. Click the arrow at the start of a row to open the bill and see its items.
+
+**Use it to:** check a single bill, trace a payment, or review the day bill by bill.
+
+**Filters:** From / To date, From / To location, From / To division.
+
+| Column | What it shows |
+|---|---|
+| Loc Id | Location that issued the bill. |
+| Bill No / Bill Date | Bill number and date. |
+| Bill Type | How the sale was made, for example TABLE ORDER. |
+| Sales Staff Id | Staff member who served the bill. |
+| Quantity | Number of items on the bill. |
+| Pay Description | Payment method(s) used, for example Cash, Visa, Master. |
+| Cash / Credit / Foreign Exchange | YES or NO: whether the bill was settled in cash, on credit or in foreign currency. |
+| Total Bill Amount / Total Tax Amount | Bill value and the tax on it. |
+
+<Image src="/images/reports/01_sales_statement_detailed.png" alt="Sales Statement – Detailed" zoom={true} />
+
+## Best Selling
+
+Ranks items by quantity sold within each group, with the item’s share of its group’s sales.
+
+**Use it to:** see which items sell most, plan stock and menu changes.
+
+**Filters:** From / To date, From / To location, From / To division.
+
+| Column | What it shows |
+|---|---|
+| Group Code / Group Description | Product group of the item. |
+| Item Code / Item Description | The item. |
+| Item Price | Selling price. |
+| Total Quantity | Quantity sold in the period. |
+| % of Group Total | Item’s share of its group’s sales. |
+| Total Amount | Sales value of the item. |
+
+<Image src="/images/reports/02_best_selling.png" alt="Best Selling" zoom={true} />
+
+## Hourly Sales
+
+Shows sales value per hour (Hour 0 to Hour 23) for each day. Switch to the chart view with the icon next to Download PDF.
+
+**Use it to:** find peak and quiet hours, plan staff shifts and opening hours.
+
+**Filters:** From / To date, From / To location, From / To division.
+
+| Column | What it shows |
+|---|---|
+| Bill Date | Day. |
+| Hour 0 … Hour 23 | Sales value in that hour (Hour 0 = midnight to 1 am, Hour 13 = 1 pm to 2 pm). |
+
+<Image src="/images/reports/03_hourly_sales.png" alt="Hourly Sales" zoom={true} />
+
+## Sales By Date
+
+One row per day with sales, discounts, tax, cost and profit.
+
+**Use it to:** follow daily turnover and gross profit. The chart view shows the trend.
+
+**Filters:** From / To date, From / To location.
+
+| Column | What it shows |
+|---|---|
+| Bill Date | Day. |
+| Bill Paid Amount | Amount collected. |
+| Total Bill Amount | Value of the bills before discount. |
+| Total Discount Amount | Discounts given. |
+| Total Tax Amount | Tax charged. |
+| Total Net Amount | Net sales. |
+| Cost | Cost of the items sold. |
+| Profit | Net sales minus cost. |
+| GP | Gross profit as a percentage of net sales. |
+
+<Info>Cost, Profit and GP depend on item costs being up to date (purchase / GRN costs). If an item has no cost or a wrong cost, these columns will be wrong for that day.</Info>
+
+<Image src="/images/reports/04_sales_by_date.png" alt="Sales By Date" zoom={true} />
+
+## Daily Sales By Location
+
+Daily sales totals for each location, so locations can be compared side by side.
+
+**Use it to:** compare branches day by day.
+
+**Filters:** From / To date, From / To location, From / To division.
+
+| Column | What it shows |
+|---|---|
+| Loc Id | Location code and name. |
+| Bill Date | Day. |
+| Bill Paid Amount | Amount collected. |
+| Total Bill Amount | Value of the bills before discount. |
+| Total Discount Amount | Discounts given. |
+| Total Net Amount | Net sales. |
+
+<Image src="/images/reports/05_daily_sales_by_location.png" alt="Daily Sales By Location" zoom={true} />
+
+## Item Wise Sales
+
+Sales per item for the period, with cost, profit and margin.
+
+**Use it to:** see what each item earns and spot items sold below cost.
+
+**Filters:** From / To date, From / To location, From / To division. Sale type (for example POS) and Group code.
+
+| Column | What it shows |
+|---|---|
+| Loc Id | Location. |
+| Group Code / Group Description | Product group. |
+| Item Code / Item Description | The item. |
+| Qty | Quantity sold. |
+| Item Price | Selling price. |
+| Gross Amount / Discount Amount / Net Amount | Sales before discount, discount, and net sales. |
+| Unit Cost / Total Cost | Cost per unit and for the quantity sold. |
+| Profit / Profit Margin | Net amount minus total cost, and as a percentage. |
+| Last Purchase Date | When the item was last purchased. |
+
+<Info>As with Sales By Date, profit is only correct when the item’s cost is correct.</Info>
+
+<Image src="/images/reports/06_item_wise_sales.png" alt="Item Wise Sales" zoom={true} />
+
+## Payment Summary
+
+Totals per payment method for the period, with a grand total row.
+
+**Use it to:** reconcile card machine and bank settlements with the POS.
+
+**Filters:** From / To date, From / To location, From / To division.
+
+| Column | What it shows |
+|---|---|
+| Payment Type | Payment type code as set up in the POS payment types, for example CC or MM. |
+| Payment Description | Payment method, for example Visa, Cash, Master. |
+| Total Bills | Number of bills paid with this method. |
+| Gross Amount | Value before discount. |
+| Discount Amount | Discount on those bills. |
+| Total Pay Amount | Amount received with this method. |
+
+<Image src="/images/reports/07_payment_summary.png" alt="Payment Summary" zoom={true} />
+
+## Financial Statement – Summary
+
+A balanced summary of the period: what was collected (Debit) against what was sold (Credit). Total Debit and Total Credit should be equal, so the Balance at the bottom should be 0.00.
+
+**Use it to:** close the day or shift and confirm sales and collections agree.
+
+**Filters:** From / To date, From / To location.
+
+| Column | What it shows |
+|---|---|
+| Debit side | Total Cash, Foreign Currency, Credit Payment, Credit Sale, Credit Note Payment, Coupon, Loyalty Redeem. |
+| Credit side | Gross Sales, Void / Refund, Manual Plus, Service Charge, Tips, Staff Meal, Complimentary, Other Amount, Customer Advance, Customer Pay, Paid In Advance, Banquet Advance, Delivery Charges, Discount; each with Amount, Tax and Amount with Tax. |
+| Financial Summary | Total Debit, Total Credit and the Balance between them. |
+
+<Info>A balance other than 0.00 means a collection or sales entry is missing or wrong for the period, and should be checked before closing.</Info>
+
+<Image src="/images/reports/08_financial_statement_summary.png" alt="Financial Statement – Summary" zoom={true} />
+
+## Cash Difference Report
+
+Compares the cash the system expects with the cash counted (declared) for each day and location. Found under Sales › Sales Entry › Reports.
+
+**Use it to:** find cash shortages or excesses by day.
+
+**Filters:** From / To date, location.
+
+| Column | What it shows |
+|---|---|
+| Date / Location Code | Day and location. |
+| Total Sales | Sales for the day. |
+| System Cash | Cash the system expects from cash sales. |
+| Physical Cash | Cash counted and declared by the cashier. |
+| Cash Difference | Physical Cash minus System Cash. |
+| Status | Short (less cash than expected), Excess (more), or balanced. |
+
+<Info>Physical Cash of 0 usually means the cash declaration was not entered for that day.</Info>
+
+<Image src="/images/reports/09_cash_difference_report.png" alt="Cash Difference Report" zoom={true} />
+
+## Other sales reports
+
+The SALES category also includes these reports. They use the same filters and tools:
+
+- **Service Staff Wise Sales Report:** sales per staff member.
+- **Group Summary:** sales per product group.
+- **Monthly Sales Report:** sales per month.
+- **Sales Statement – Summary:** bill totals summarised per day.
+- **Cash Statement:** cash sales and collections.
+- **Sales By Order Source – Summary:** sales per order source, for example dine-in, takeaway or delivery platforms.
+- **Low Margin Items:** items sold with a low profit margin.
+- **Slow Moving Items:** items with little or no sales in the period.
+- **Discount Report By Customer:** discounts given per customer.
+- **Cancelled Statement – Detailed, Void Statement – Detailed, Refund Statement – Detailed:** cancelled, voided and refunded bills, line by line.
