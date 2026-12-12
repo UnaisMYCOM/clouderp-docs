@@ -1,0 +1,155 @@
+---
+title: PDT Stock Count App Guide
+description: Set up the MYCOM Stock Count app on a handheld PDT, connect it to Cloud ERP, and count, view, edit and delete stock.
+---
+
+# PDT Stock Count App Guide
+
+The **MYCOM Stock Count** app runs on a handheld PDT (barcode scanner). Staff scan items shelf by shelf, and every count is saved straight into Cloud ERP. Cloud ERP then loads these counts into a Stock Count, which is processed and posted as a stock adjustment.
+
+This guide covers the app, from first setup to counting and correcting counts:
+
+1. [Enter the license details](#step-1-enter-the-license-details)
+2. [Connect the app to Cloud ERP (Admin setup)](#step-2-connect-the-app-to-cloud-erp-admin-setup)
+3. [Check the connection](#step-3-check-the-connection)
+4. [Start a count](#step-4-start-a-count)
+5. [Scan and count items](#step-5-scan-and-count-items)
+6. [View and edit counted items](#step-6-view-and-edit-counted-items)
+7. [Delete a counted entry](#step-7-delete-a-counted-entry)
+
+The Cloud ERP side, retrieving these counts into a Stock Count, is covered in a separate guide.
+
+<Info>You need from MYCOM: the **license server IP** and **port**, the **Cloud ERP server URL**, and the **admin password**. Contact MYCOM support and we will share them with you personally.</Info>
+
+---
+
+## Step 1: Enter the license details
+
+The first time the app opens, it shows the license screen (**Enter license to get started**).
+
+| Field | What to enter |
+|---|---|
+| **Server IP** | The license server address provided by MYCOM. |
+| **Port** | The port number provided by MYCOM. |
+| **Serial No** | Any value. It does not affect the setup. |
+
+1. Fill in the three fields.
+2. Tap **Save** (the round button on the left), then tap **PING**.
+3. Check the message at the top of the screen:
+   - **PING success**: the details are correct. Continue to Step 2.
+   - **PING failed ! please check the IP address and Port No..**: the server IP or port is wrong, or the device has no internet. Correct them and tap **PING** again.
+4. Tap the **back** arrow to go to the main screen.
+
+<Image src="/images/pdt/01_license_ping.png" alt="License screen and PING messages" zoom={true} />
+
+---
+
+## Step 2: Connect the app to Cloud ERP (Admin setup)
+
+1. On the main screen, tap **Admin**.
+2. Enter the **admin password** and tap **Login**. The password is shared personally by MYCOM; contact us to get it.
+3. Fill in the setup fields:
+
+| Field | What to enter |
+|---|---|
+| **Server IP** | The **full Cloud ERP server URL** provided by MYCOM. It is the same URL used for the master download in **SmartPOS7**. Enter the full address, including `https://`, the port and the database name. |
+| **Device ID** | A number that identifies this PDT, for example `1`. If several PDTs count at the same time, **give each one a different Device ID**. Cloud ERP uses it to know which device each count came from. |
+| **Location** | The Cloud ERP **location code** where this device is counting, for example `001`. It must match the location code in Cloud ERP exactly. |
+| **Date Format** | Leave as `yyyy-MM-dd`. |
+| **Default Qty** | Optional. Leave empty unless MYCOM advises otherwise. |
+| **Connection Type** | Select **Network**. The device must be connected to the internet (Wi-Fi or mobile data) to reach the cloud database. |
+| **Show Stock** | **Yes** shows the system stock of each item when it is scanned. **No** hides it, for blind counts. |
+| **Batch Mode** | Leave **Disabled**. |
+
+4. Optional: tap **Test DB**. If the details are correct, **connected to Server** appears in green.
+5. Tap **Save Setup**. A confirmation message appears.
+
+---
+
+## Step 3: Check the connection
+
+1. **Close the app completely and open it again.** The new settings are loaded when the app starts.
+2. Look at the small box in the **top-right corner**:
+   - **[N] in green**: the app is connected to the Cloud ERP database. You are ready to count.
+   - **[N] in red**: the connection failed. Go back to **Admin** and check the Server IP, the Location and the internet connection.
+3. In Admin, tap **Close** to return to the main screen.
+
+The main screen header shows the location (for example **Location: 001**), and the footer shows the app version and the device (for example **Device 1**).
+
+<Image src="/images/pdt/02_admin_setup.png" alt="Admin setup and main screen" zoom={true} />
+
+---
+
+## Step 4: Start a count
+
+On the main screen:
+
+| Field | What to enter |
+|---|---|
+| **Reference No** | Any reference you like for this count, for example `1` or `DEC-2026`. Use the same reference for all shelves in one stock take, so the counts can be found together later. |
+| **Shelf ID** | The shelf, rack or area you are about to count, for example `2` or `A1`. Counting shelf by shelf keeps a large stock take organised and makes it easy to check or recount one shelf. |
+| **Device Mode** | **Count** to start counting. **View / Edit** to look at or correct what was already counted (see Step 6). |
+
+Select **Count** and tap **Start**.
+
+---
+
+## Step 5: Scan and count items
+
+The scan screen shows the current **Shelf** at the top and a **Count** badge with the number of items counted in this session.
+
+1. **Scan the barcode**, or type it in the box and tap **Find**.
+2. The item card appears with:
+   - the barcode and the item description,
+   - the selling price (top right, in green),
+   - the unit and the system stock (for example **PCS / Stock: 343**), if Show Stock is Yes,
+   - the product code and the unit of measure.
+3. After scanning, the cursor moves to **Quantity**. Enter the counted quantity and tap **Save**.
+4. **Data Saved, success!** appears. Scan the next item.
+
+**Quick quantity with `*`:** to count many units of the same item faster, tap **`*`**, type the quantity (for example `100`), then scan the barcode. The item is counted with that quantity, here 100.
+
+**Previous Scans:** swipe right, or tap **Previous Scans** at the top right, to see everything counted for this Reference No and Shelf. It shows each entry (barcode, description, shelf and quantity), the number of **Entries** and the **Total Qty**. If the same item was scanned more than once, each scan is listed separately and the quantities are added together in Cloud ERP.
+
+Use **Clear** to clear the current item, and **Back** to return to the main screen.
+
+<Image src="/images/pdt/04_count.png" alt="Scanning and counting items" zoom={true} />
+
+---
+
+## Step 6: View and edit counted items
+
+To correct a quantity that was already saved:
+
+1. Tap **Back** to return to the main screen.
+2. Enter the same **Reference No** and **Shelf ID**, select **View / Edit**, and tap **Start**.
+3. On **Edit Count**, scan or type the barcode and tap **Find**.
+4. Every counted entry for that item is listed with its **Row #**, **Shelf ID** and **Quantity**.
+5. Tap the row to change, enter the correct quantity, and tap **Update**.
+6. **Saved successfully** appears, and the row shows the new quantity.
+
+The **Row #** is the entry's unique number in Cloud ERP, so the correct entry is always the one changed.
+
+## Step 7: Delete a counted entry
+
+1. In **View / Edit**, find the item as in Step 6.
+2. Tap the row to remove, then tap **Delete**.
+3. Confirm the message, for example **Row #10 (qty 50) will be removed.**, by tapping **OK**. Tap **Cancel** to keep it.
+
+<Image src="/images/pdt/05_edit_delete.png" alt="View, edit and delete counted entries" zoom={true} />
+
+---
+
+## Troubleshooting
+
+| Problem | What to check |
+|---|---|
+| **PING failed** on the license screen | Server IP and Port, and that the device is online. |
+| **[N] is red** after reopening the app | Admin › Server IP (full URL), Location code, Connection Type = Network, internet connection. |
+| Item not found when scanning | The barcode must exist in Cloud ERP for this client. Check the item's barcodes in Product Management. |
+| Counts from two devices mixed together | Each PDT needs its own **Device ID** in Admin. |
+| Counts not visible in Cloud ERP | Check that the PDT's **Location** and **Device ID** match what you select on the Cloud ERP Stock Count screen. |
+
+## Next step
+
+Once counting is finished, the counts are loaded into Cloud ERP from **Stock Control › Count › Stock Count**. That part is covered in the Cloud ERP guide.
