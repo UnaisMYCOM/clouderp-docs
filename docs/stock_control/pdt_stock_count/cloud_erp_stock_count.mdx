@@ -1,0 +1,116 @@
+---
+title: Stock Count from PDT in Cloud ERP
+description: Retrieve PDT counts into a Cloud ERP Stock Count, review the variance, convert it to a stock adjustment, and report on PDT counts.
+---
+
+# Stock Count from PDT in Cloud ERP
+
+After the shelves are counted with the PDT app (see the [PDT App Guide](/stock_control/pdt_stock_count/pdt_app_guide)), the counts are brought into Cloud ERP and posted to stock in three steps:
+
+1. **Stock Count:** retrieve the PDT counts. Cloud ERP adds the system quantity and works out the difference.
+2. **Convert to Adjustment:** turn the differences into a stock adjustment.
+3. **Save the adjustment:** the stock is updated.
+
+You can check what was counted at any time with the **PDT Count Report**.
+
+---
+
+## Step 1: Retrieve the PDT counts into a Stock Count
+
+Go to **Stock Control › Count › Stock Count** and click **Create**.
+
+1. Select the **Location** and **Sub Location** that were counted.
+2. In **Stock Count Device ID**, enter **exactly the same Device ID** that was set in the PDT app (Admin › Device ID), for example `1`.
+3. Click the **phone icon** next to the Device ID.
+
+Cloud ERP retrieves every counted line from that device for the selected location, and fills the grid. If the same item was scanned more than once, or on different shelves, the quantities are added together into one line.
+
+4. Fill in the remaining fields as for any stock count: **Count Date**, **Period Id**, **Count Status** (Draft), **Count Type** and **Category Code**.
+
+### What the grid shows
+
+| Column | Meaning |
+|---|---|
+| **Product Code / Description / Pack Id** | The item and its unit. |
+| **Unit Cost** | The item's cost, used to value the difference. |
+| **Theoretical Quantity** | The stock Cloud ERP holds for the item at this location: what the system says should be on the shelf. |
+| **Counted Quantity** | What was physically counted, **taken from the PDT**. |
+| **Variance Quantity** | Counted Quantity − Theoretical Quantity. |
+| **Variance Value** | Variance Quantity × Unit Cost. |
+
+Theoretical Quantity, Unit Cost and the variance are calculated by Cloud ERP. Only the Counted Quantity comes from the PDT.
+
+**Reading the variance:**
+
+- **Positive** (for example +69): more was found on the shelf than the system shows. Stock will be **increased**.
+- **Negative** (for example −140): less was found than the system shows. Stock will be **reduced**.
+- **0**: the count matches the system. Nothing changes for that item.
+
+You can still edit or delete a line, or add one with **+ ADD**, before saving.
+
+5. Click **Save**. The stock count is saved as a draft and you return to the Stock Count list.
+
+<Image src="/images/erp_stock_count/01_stock_count_retrieve.png" alt="Stock Count with lines retrieved from the PDT" zoom={true} />
+
+---
+
+## Step 2: Convert the stock count to an adjustment
+
+1. In the Stock Count list, open the count with **Edit**. Its number appears at the top, for example **SC Number # 0001**.
+2. Check the lines once more, and click **Update** if you changed anything.
+3. Click **Convert to Adjustment**.
+
+<Image src="/images/erp_stock_count/02_stock_count_edit.png" alt="Stock Count edit screen with Convert to Adjustment" zoom={true} />
+
+---
+
+## Step 3: Review and save the adjustment
+
+**Convert to Adjustment** opens a new **Stock Control › Adjustment** with one line per item that has a variance. Location, sub location and the item lines are filled in from the stock count.
+
+The **Direction** column shows how each line changes stock:
+
+| Direction | Meaning |
+|---|---|
+| **Blue arrow up** | Stock is **added** (positive variance). |
+| **Red arrow down** | Stock is **reduced** (negative variance). |
+
+Items with a variance of 0 do not change stock.
+
+Check that the quantities and directions are right, add **Remarks** if needed, and click **Save**.
+
+<Warning>Saving the adjustment updates the stock. Review it carefully before you save.</Warning>
+
+After saving, the stock in Cloud ERP matches what was physically counted.
+
+---
+
+## PDT Count Report
+
+To see everything counted with the PDTs, go to **Stock Control › Reports › Stock Reports**, select **PDT Count Report**, and choose **Detailed**.
+
+Click **Filter** to narrow the report:
+
+| Filter | Use |
+|---|---|
+| **Location Code** | Location counted, for example `001`. |
+| **Doc Date** | Day the items were counted. |
+| **Device Id** | One PDT only. Leave empty for all devices. |
+| **Shelf Id** | One shelf only. Leave empty for all shelves. |
+
+The report lists the device, location, product code and description, shelf, unit and counted quantity of each line. Use **Export to Excel** to share or check it further.
+
+<Image src="/images/erp_stock_count/04_pdt_count_report.png" alt="PDT Count Report" zoom={true} />
+
+<Image src="/images/erp_stock_count/05_pdt_count_filter.png" alt="PDT Count Report filters" zoom={true} />
+
+---
+
+## Troubleshooting
+
+| Problem | What to check |
+|---|---|
+| Nothing is retrieved when you click the phone icon | The Device ID must be exactly the one set in the PDT app, and the Location must be the location set in the PDT app. |
+| Lines from another device appear | Each PDT needs its own Device ID. |
+| Theoretical Quantity looks wrong | It is the system stock at this location. Check recent GRNs, sales and transfers for the item. |
+| Unit Cost is 0 | The item has no purchase cost yet, so its variance value is 0. Enter a GRN with the correct cost. |

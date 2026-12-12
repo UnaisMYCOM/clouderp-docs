@@ -231,6 +231,10 @@
         {
           "title": "PDT App Guide",
           "href": "/stock_control/pdt_stock_count/pdt_app_guide"
+        },
+        {
+          "title": "Stock Count in Cloud ERP",
+          "href": "/stock_control/pdt_stock_count/cloud_erp_stock_count"
         }
       ]
     },
