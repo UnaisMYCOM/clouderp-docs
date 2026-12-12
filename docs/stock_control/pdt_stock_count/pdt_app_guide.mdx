@@ -52,7 +52,7 @@ The first time the app opens, it shows the license screen (**Enter license to ge
 
 | Field | What to enter |
 |---|---|
-| **Server IP** | The **full Cloud ERP server URL** provided by MYCOM. It is the same URL used for the master download in **SmartPOS7**. Enter the full address, including `https://`, the port and the database name. |
+| **Server IP** | The **full Cloud ERP server URL** provided by MYCOM. It is the same URL used for the master download in **SmartPOS7**. Enter the full address, including `https://`, the port and the database name. The app takes all its data from the cloud through this URL. |
 | **Device ID** | A number that identifies this PDT, for example `1`. If several PDTs count at the same time, **give each one a different Device ID**. Cloud ERP uses it to know which device each count came from. |
 | **Location** | The Cloud ERP **location code** where this device is counting, for example `001`. It must match the location code in Cloud ERP exactly. |
 | **Date Format** | Leave as `yyyy-MM-dd`. |
@@ -60,6 +60,8 @@ The first time the app opens, it shows the license screen (**Enter license to ge
 | **Connection Type** | Select **Network**. The device must be connected to the internet (Wi-Fi or mobile data) to reach the cloud database. |
 | **Show Stock** | **Yes** shows the system stock of each item when it is scanned. **No** hides it, for blind counts. |
 | **Batch Mode** | Leave **Disabled**. |
+
+<Info>The **Server IP** URL links the PDT to your Cloud ERP database. All data the app uses comes from the cloud: items, barcodes, prices, stock and locations are read live from Cloud ERP, and every count is saved straight back to Cloud ERP. Nothing needs to be downloaded to the device first, but the device must stay online while counting.</Info>
 
 4. Optional: tap **Test DB**. If the details are correct, **connected to Server** appears in green.
 5. Tap **Save Setup**. A confirmation message appears.
