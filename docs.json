@@ -245,6 +245,10 @@
         {
           "title": "Chart of Accounts",
           "href": "/accounts/chart_of_accounts"
+        },
+        {
+          "title": "Account Posting Setup",
+          "href": "/accounts/account_posting_setup"
         }
       ]
     },

@@ -1,0 +1,130 @@
+---
+title: Account Posting Setup
+description: Map each document (GRN, PR, SI …) to the accounts it posts to, and link suppliers to their account, so Cloud ERP creates the accounting entries automatically.
+---
+
+# Account Posting Setup
+
+When a document is saved in Cloud ERP (a **GRN**, a **Purchase Return**, a **Sales Invoice** and so on), Cloud ERP creates the accounting entries for it automatically. **Account Posting Setup** tells it **which accounts** those entries go to.
+
+The setup has three parts:
+
+1. **Account Posting Settings:** which posting lines each document type creates (for a GRN: Inventory, Inventory Tax, Supplier, Cash).
+2. **Accounts Master Setup:** which **account code** each of those lines is posted to.
+3. **Supplier Master:** which account each **supplier** is linked to.
+
+<Info>
+Create the accounts first in the [Chart of Accounts](/accounts/chart_of_accounts). The posting setup can only use accounts that already exist.
+</Info>
+
+Go to **Accounts › Masters › Accounts Configurations**. The screen has three tabs: **Account Posting Settings**, **Ledger Group Master** and **Accounts Master Setup**.
+
+---
+
+## Step 1: Account Posting Settings
+
+This tab lists the **posting lines** each document type creates. Each line is a part of the accounting entry, for example the inventory value, the tax, or the amount owed to the supplier.
+
+<Image src="/images/accounts/account_posting_settings.png" alt="Account Posting Settings tab with the posting types Cash, Inventory, Inventory Tax and Supplier set up for Goods Received Note" zoom={true} />
+
+| Field | What to enter |
+|---|---|
+| **Posting Type** | The posting line, e.g. *Inventory*, *Inventory Tax*, *Cost of Sales*, *Supplier*, *Cash*. |
+| **Posting Doc Type** | The document it belongs to, e.g. *Goods Received Note* (GRN), *Purchase Return* (PR), *Sales Invoice* (SI). |
+| **Description** | A short label, e.g. `GRN`. |
+| **Enabled** | Switch on to use this posting line. |
+
+To add one, select the **Posting Type** and **Posting Doc Type**, enter a **Description**, make sure **Enabled** is on, and click **Save**.
+
+### Example: GRN
+
+A Goods Received Note uses four posting lines:
+
+| Posting Type | Why it's needed |
+|---|---|
+| **Inventory** | The value of the stock received. |
+| **Inventory Tax** | The VAT on the purchase. |
+| **Supplier** | The amount owed to the supplier (credit purchase). |
+| **Cash** | The amount paid in cash (cash purchase). |
+
+Repeat this for every document type you use: **PR**, **SI** and so on, each with its own posting lines.
+
+---
+
+## Step 2: Accounts Master Setup (map lines to accounts)
+
+This is where each posting line is **mapped to an account code**. Cloud ERP gives each mapping a **Posting Code** (e.g. `0046`).
+
+<Image src="/images/accounts/accounts_master_setup.png" alt="Accounts Master Setup tab mapping GRN posting types Cash, Inventory, Inventory Tax and Supplier to CASH-01, INV-01, INV-02 and SUP-01" zoom={true} />
+
+| Field | What it means |
+|---|---|
+| **Posting Type / Doc Type** | Taken from Step 1. Not editable here. |
+| **Debit Account** | The account debited for this line. Click the **search** button to pick it from the chart of accounts. |
+| **Credit Account** | The account credited for this line. Click the **search** button to pick it. |
+| **Department Wise** | Post the entry separately for each department. |
+| **Conditional** | The line is only posted when its condition applies (set by the system, not editable). |
+| **Post By Ledger Group** | Take the account from the **ledger group** (see below) instead of the fixed account here. |
+| **Enabled** | Switch on to use this mapping. |
+
+To edit a mapping, click the **pencil**, pick the **Debit Account** and **Credit Account** with the search buttons, set the switches and click **Update**.
+
+### Example: GRN mapping
+
+| Posting Code | Posting Type | Debit Account | Credit Account | Conditional |
+|---|---|---|---|---|
+| `0046` | Cash | `CASH-01` | `CASH-01` | Yes |
+| `0047` | Inventory | `INV-01` | `INV-01` | No |
+| `0048` | Inventory Tax | `INV-02` | `INV-02` | No |
+| `0049` | Supplier | `SUP-01` | `SUP-01` | Yes |
+
+With this setup, when a GRN is saved Cloud ERP posts:
+
+- the stock value to **INV-01** (Inventory),
+- the VAT to **INV-02** (Inventory Tax),
+- the total to **SUP-01** (Supplier) for a credit purchase, or to **CASH-01** (Cash) for a cash purchase.
+
+<Info>
+The same account is entered as both **Debit Account** and **Credit Account**. Cloud ERP posts to the correct side automatically depending on the document. For example, a GRN increases inventory, and a Purchase Return reduces it.
+</Info>
+
+---
+
+## Ledger Group Master
+
+The **Ledger Group Master** tab is for grouping suppliers (or other ledgers) that should post to the **same account**. A ledger group is linked to an account, and suppliers are linked to a ledger group in the Supplier Master.
+
+When **Post By Ledger Group** is switched on for a mapping, Cloud ERP uses the account of the supplier's **ledger group** instead of the fixed account in Accounts Master Setup. This is useful when, for example, local and overseas suppliers must post to different payable accounts.
+
+---
+
+## Step 3: Map each supplier to an account
+
+Each supplier must be linked to its account in the **Supplier Master**, so that its GRNs, returns and payments post to the right supplier account.
+
+Go to **Product Management › Supplier** and open the supplier.
+
+<Image src="/images/accounts/supplier_master_account.png" alt="Supplier Master with Account Code SUP-01 selected" zoom={true} />
+
+1. In **Account Code**, click the **search** button and select the supplier account, e.g. **SUP-01**.
+2. If you use ledger groups, select the **Ledger Group Code** the same way.
+3. Click **Update**.
+
+<Warning>
+A supplier with no **Account Code** can't be posted to the accounts correctly. Check that every supplier has one, especially suppliers added with **Upload Supplier List**.
+</Warning>
+
+<Info>
+The supplier account (for example **SUP-01**) should be a **Control Account** in the [Chart of Accounts](/accounts/chart_of_accounts), so it is only updated through supplier documents and its balance always matches the supplier reports.
+</Info>
+
+---
+
+## Setup checklist
+
+1. Create the accounts in the **Chart of Accounts** (e.g. `CASH-01`, `INV-01`, `INV-02`, `SUP-01`), with supplier, inventory and purchase accounts marked as **Control Accounts**.
+2. In **Account Posting Settings**, add the posting lines for each document type (GRN, PR, SI …).
+3. In **Accounts Master Setup**, map each posting line to its **Debit** and **Credit Account**, and make sure it is **Enabled**.
+4. If you use ledger groups, set them up in **Ledger Group Master** and switch on **Post By Ledger Group**.
+5. In the **Supplier Master**, give every supplier an **Account Code**.
+6. Post a test GRN and check the accounting entry.
