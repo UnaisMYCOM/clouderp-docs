@@ -1,0 +1,113 @@
+---
+title: Chart of Accounts
+description: Build your chart of accounts in Cloud ERP with parent accounts and sub-accounts, and protect key accounts with the Control Account flag.
+---
+
+# Chart of Accounts
+
+The **Accounts Master** is where you build your **chart of accounts**: the list of accounts that every transaction in Cloud ERP is posted to.
+
+It works like **groups and sub-groups**. You create a **parent account** (for example *BANK – Bank Accounts*), and under it the **sub-accounts** that are actually used in transactions (for example *BANK-01 – Bank Account*). Reports then total the sub-accounts up to their parent.
+
+Go to **Accounts › Masters › Accounts Master**.
+
+<Image src="/images/accounts/accounts_master_list.png" alt="Accounts Master screen with the account tree on the left and the account list on the right" zoom={true} />
+
+---
+
+## The screen
+
+### Account tree (left)
+
+The left panel shows the whole chart of accounts as a tree, grouped by **account type**: Bank, Cash, Cost of Sales, Customer, Fixed Assets, General Expenses, Inventory, Other Assets, Other Liabilities, Other Revenue, Payroll, Purchase and so on.
+
+- Use the **All** filter at the top to show one account type only.
+- Click **›** next to a parent account to expand it and see its sub-accounts.
+- Use the **⋮** menu next to an account for its actions.
+
+<Image src="/images/accounts/accounts_sub_account.png" alt="BANK – Bank Accounts expanded to show its sub-account BANK-01 – Bank Account" zoom={true} />
+
+In this example, **BANK – Bank Accounts** is the parent and **BANK-01 – Bank Account** is a sub-account under it. Add one sub-account for each real bank account (BANK-01, BANK-02 …) so each has its own balance, while reports still show the total under *Bank Accounts*.
+
+### Account list (right)
+
+The list shows each account with its **Account Code**, **Account Name**, **Other Name**, **Account Category**, **Account Type** and **Parent Account Code**.
+
+- Use **Select Column** and **Search by** to find an account.
+- Use the **pencil** to edit, the **bin** to delete, or the **eye** to view an account.
+- Click **+ Create Account** (top right) to add a new account.
+
+---
+
+## Account fields
+
+<Image src="/images/accounts/accounts_master_edit.png" alt="Edit form for the BANK account showing the Control Account, Main Account and Final Account switches" zoom={true} />
+
+| Field | What it means |
+|---|---|
+| **Account Code** | The account's unique code, e.g. `BANK`, `BANK-01`. It can't be changed after the account is created. |
+| **Account Name** | The name shown on screens and reports, e.g. *Bank Accounts*. |
+| **Account Other Name** | An optional second name, for example the name in Arabic. |
+| **Account Category** | The main section of the accounts the account belongs to, taken from its parent. Not editable. |
+| **Account Type** | The type of account (Bank, Cash, Customer, Inventory …). This decides where it appears in the tree and in reports. |
+| **Parent Account Code** | The parent the account sits under. Not editable. |
+
+### Account categories used in this chart
+
+| Category | Accounts in it |
+|---|---|
+| `01` | Bank, Cash, Customer, Fixed Assets, Inventory, Other Assets |
+| `02` | Other Liabilities |
+| `03` | Cost of Sales, General Expenses |
+| `05` | Other Revenue |
+
+---
+
+## Control Account
+
+**Control Account** is a flag you switch on for accounts that belong to a specific part of the system, such as:
+
+- **Suppliers** (accounts payable)
+- **Customers** (accounts receivable)
+- **Inventory**
+- **Purchase**
+
+These accounts are updated automatically by their own modules. For example, every GRN and supplier payment updates the supplier account, and every stock movement updates inventory.
+
+Marking them as control accounts **stops them being used freely in manual entries**. If someone posts a manual journal straight to the supplier or inventory account, the account balance no longer matches the supplier statement or the stock report, and the reports disagree. The Control Account flag keeps these accounts clean, so the figures in the accounts and in the module reports always match.
+
+<Warning>
+Turn on **Control Account** for supplier, customer, inventory and purchase accounts. Leave it off for accounts that staff are expected to post to manually, such as general expenses.
+</Warning>
+
+### Main Account and Final Account
+
+- **Main Account:** shows that the account is a main (parent) account that sub-accounts sit under.
+- **Final Account:** marks an account at the lowest level of the tree.
+
+---
+
+## Create a parent account
+
+1. Click **+ Create Account**.
+2. Enter the **Account Code** and **Account Name** (and **Account Other Name** if you use one).
+3. Select the **Account Type**.
+4. Switch on **Control Account** if this account belongs to suppliers, customers, inventory or purchase.
+5. Click **Save**.
+
+## Create a sub-account
+
+1. In the account tree, find the parent account, e.g. **BANK – Bank Accounts**.
+2. Open the **⋮** menu next to it and add a new account under it.
+3. Enter the **Account Code** (e.g. `BANK-02`) and **Account Name** (e.g. *Bank Account 2*). The **Parent Account Code** and **Account Category** are filled in from the parent.
+4. Click **Save**. The new account appears under its parent in the tree.
+
+## Edit an account
+
+1. Click the **pencil** next to the account in the list.
+2. Change the **Account Name**, **Account Other Name**, **Account Type** or the switches. The **Account Code**, **Account Category** and **Parent Account Code** can't be changed.
+3. Click **Update**, or **Clear** to cancel.
+
+<Info>
+**Tip:** plan the chart of accounts before you start posting transactions. Codes can't be changed later, so use a consistent pattern such as `BANK-01`, `BANK-02` for sub-accounts.
+</Info>
