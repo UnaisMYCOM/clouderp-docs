@@ -1,0 +1,97 @@
+---
+title: Button Master
+description: Control which item buttons appear on each POS machine, by location and machine.
+---
+
+# Button Master
+
+**Button Master** controls which buttons appear on the POS screen. You can use it to **hide items on a specific POS machine** at a specific location, without changing the item itself.
+
+Each Button Master setup applies to **one location and one POS machine**. If a location has more than one POS machine, create a separate setup for each machine.
+
+Go to **Settings › Button Master**.
+
+<Image src="/images/settings/button_master_edit.png" alt="Button Master edit screen with Type Code ITEMS, Display No, POS ID 1 and item THOSAI in the list" zoom={true} />
+
+---
+
+## Before you start: select the location
+
+<Warning>
+Button Master is saved **per location**. Before you create or edit a setup, select the correct **location** in the header at the top right of the screen. The **Location Code** field is filled from the header and cannot be edited on the form.
+</Warning>
+
+---
+
+## Fields
+
+| Field | What to enter |
+|---|---|
+| **Location Code** | Filled automatically from the location selected in the header. Not editable. |
+| **POS ID** | The **Machine ID** of the POS machine, exactly as it is set in **Machine Setup**. If the POS machine is `1` in Machine Setup, enter `1` here. |
+| **Type Code** | The type of button being controlled. To control item buttons, select **ITEMS**. |
+| **Display** | **No** hides the items in the list below on this POS machine. |
+| **Button Color** | The button colour. Enter `NA` to keep the default. |
+| **Image Name** | The image shown on the button. Enter `NA` for no image. |
+| **Button Index** | The position of the button. |
+| **Button Description** | Required. Enter `NA` if no description is needed. |
+
+<Info>
+**POS ID must match Machine ID.** The POS ID is how Cloud ERP knows which POS machine the setup belongs to. If it doesn't match the Machine ID in Machine Setup, the setup won't apply to that machine.
+</Info>
+
+---
+
+## Items list
+
+Below the form is the list of items the setup applies to. Each line shows the item's **Type Code** (item code) and **Description**.
+
+- Click **+ Add** to add an item.
+- Click the **pencil** to edit a line, or the **bin** to remove it.
+
+---
+
+## Example: hide an item on one POS machine
+
+In the screenshot above:
+
+| Setting | Value |
+|---|---|
+| Location | `001` |
+| POS ID | `1` |
+| Type Code | `ITEMS` |
+| Display | `No` |
+| Item in the list | `1` – THOSAI |
+
+**Result:** at location `001`, **THOSAI is not displayed on POS machine 1**. Other POS machines at the same location, and other locations, still show THOSAI unless they have their own Button Master setup.
+
+---
+
+## Step by step
+
+1. In the header, select the **location** you want to set up.
+2. Go to **Settings › Button Master** and click **Create** (or **Edit** on an existing setup).
+3. Enter the **POS ID**: the Machine ID of the POS machine from Machine Setup.
+4. Select **Type Code** `ITEMS`.
+5. Set **Display** to **No** to hide the listed items on this machine.
+6. Fill in **Button Color**, **Image Name**, **Button Index** and **Button Description** (use `NA` where not needed).
+7. In the items list, click **+ Add** and add each item to hide.
+8. Click **Save** (or **Update** when editing).
+
+---
+
+## Location with multiple POS machines
+
+Each setup covers **one location + one POS machine**. To hide items on several machines, create one setup per machine:
+
+| Location | POS ID | Display | Items |
+|---|---|---|---|
+| `001` | `1` | No | THOSAI |
+| `001` | `2` | No | THOSAI |
+| `002` | `1` | No | THOSAI |
+
+In this example THOSAI is hidden on POS 1 and POS 2 at location `001`, and on POS 1 at location `002`.
+
+<Warning>
+Remember to switch the **location in the header** before creating the setup for another location. A setup saved under the wrong location won't affect the machine you intended.
+</Warning>
