@@ -253,6 +253,20 @@
       ]
     },
     {
+      "group": "Accounts Payable",
+      "tab": "accounts",
+      "pages": [
+        {
+          "title": "Payable Invoice",
+          "href": "/accounts/payable_invoice"
+        },
+        {
+          "title": "Payment",
+          "href": "/accounts/payment"
+        }
+      ]
+    },
+    {
       "group": "POS Settings",
       "tab": "settings",
       "pages": [

@@ -1,0 +1,42 @@
+---
+title: Payable Invoice
+description: Turn a Goods Received Note into a payable invoice for the supplier.
+---
+
+# Payable Invoice
+
+A **Payable Invoice** records what you owe a supplier. It is created from a [Goods Received Note (GRN)](/purchase/grn), so the supplier, amounts and accounting entries are filled in for you.
+
+## Watch the video
+
+<Video src="https://raw.githubusercontent.com/UnaisMYCOM/clouderp-docs/main/docs/videos/A1_Payable_Invoice.mp4" type="video/mp4" />
+
+---
+
+## Document Flow
+
+```text
+Goods Received Note (GRN)  →  Payable Invoice  →  Payment
+```
+
+---
+
+## Create a Payable Invoice
+
+1. Go to **Purchase Management** → **Goods Received Note**.
+2. Click **Edit** on the GRN.
+3. Click **Convert to Payable Invoice**.
+4. The payable invoice opens in **Accounts**. Check the supplier, the amounts and the accounting entries:
+   - **Inventory** account: debit
+   - **Supplier** control account: credit
+5. Click **Save**.
+
+The payable invoice appears in **Accounts** → **Payable Invoice**, linked to its GRN.
+
+<Note>
+The accounts used in the entries come from the account setup. See [Account Posting Setup](/accounts/account_posting_setup).
+</Note>
+
+## Next step
+
+Pay the invoice with a [Payment](/accounts/payment).
