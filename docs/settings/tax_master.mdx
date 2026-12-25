@@ -1,0 +1,144 @@
+---
+title: Tax Setup
+description: Create a tax in Tax Master, assign it to products, and check the tax on a GRN.
+---
+
+# Tax Setup
+
+Tax is set up once and then used everywhere the product is bought or sold. There are three steps:
+
+| Step | Where | What you do |
+|---|---|---|
+| **1. Create the tax** | **Settings › Tax Master** | Create the tax group (for example `VAT`) and its rate |
+| **2. Assign it to products** | **Product Management › Product › Material Master** | Turn on **Tax** for the product and select the tax group |
+| **3. Check it on the GRN** | **Purchase Management › GRN** | The tax is filled in on each GRN line, and the totals include it |
+
+<Info>
+Do the steps in this order. A tax group only appears in the product's **Tax group code** list after it is created in Tax Master.
+</Info>
+
+---
+
+## Step 1: Create the tax
+
+Go to **Settings › Tax Master**. The screen has two tabs:
+
+- **Main Tax Group:** the tax groups, such as `VAT`.
+- **Linked Taxes:** the rate (or rates) inside each tax group.
+
+### 1.1 Create the tax group
+
+<Image src="/images/settings/tax_master_main_group.png" alt="Tax Master, Main Tax Group tab, with the VAT tax group and the Create Tax and Linked Taxes buttons marked" zoom={true} />
+
+1. Check that the correct **location** and **division** are selected in the header at the top right. The tax group is saved for that location and division.
+2. On the **Main Tax Group** tab, click **+ Create Tax** (1).
+3. Fill in the fields below and save.
+
+| Field | What to enter |
+|---|---|
+| **Tax Code** | A short code for the tax group, for example `VAT`. This is the code you will select on products and see on the GRN. |
+| **Tax Description** | A clear name, for example `18%` or `VAT 18%`. |
+| **Location** | The location the tax applies to, for example `001`. |
+| **Division** | The division the tax applies to, for example `001`. |
+
+{/* TODO: confirm the fields on the Create Tax form (taken from the list columns). */}
+
+The new tax group appears in the list. Use the **pencil** to edit it or the **bin** to delete it.
+
+<Warning>
+Tax is set up **per location and division**. If you have more than one location or division, create the tax for each one. Otherwise products at that location will have no tax group to select.
+</Warning>
+
+### 1.2 Add the tax rate (Linked Taxes)
+
+A tax group needs at least one rate. Click **Linked Taxes** (2) on the tax group's row. This opens the **Linked Taxes** tab for that group.
+
+<Image src="/images/settings/tax_master_linked_taxes.png" alt="Linked Taxes tab for parent tax code VAT, with sub tax VAT, 18%, exclusive, rate 18" zoom={true} />
+
+1. Check that **Parent Tax Code** at the top shows the right group (for example `VAT`) (1).
+2. Click **+ Add** (3).
+3. Fill in the fields below and save. The rate appears in the list (2).
+
+| Field | What to enter |
+|---|---|
+| **Sub Tax Code** | The code for this rate, for example `VAT`. |
+| **Tax Description** | A description, for example `18%`. |
+| **Calculate Type** | How the tax is worked out. **Exclusive** adds the tax on top of the price: a price of 6,850 at 18% gives tax of 1,233 and a total of 8,083. |
+| **Tax Rate** | The percentage, as a number. For 18%, enter `18`. |
+| **Rate** | The percentage used in the calculation. Enter the same value as **Tax Rate** (for example `18`). |
+
+{/* TODO: confirm the difference between Tax Rate and Rate, and the other Calculate Type options (e.g. inclusive). */}
+
+<Info>
+The list on this tab shows **Sub Tax Code, Tax Description, Calculate Type, Tax Rate** and **Rate**. Use the **pencil** to change a rate, for example when the VAT rate changes.
+</Info>
+
+---
+
+## Step 2: Assign the tax to a product
+
+Go to **Product Management › Product › Material Master** and open the product (or create a new one).
+
+<Image src="/images/settings/tax_product_options.png" alt="Product screen with the Tax option and the Tax Setup tab marked" zoom={true} />
+
+1. Under **Options**, turn on **Tax** (1). This marks the product as taxable.
+2. Scroll down to **Pricing & Costing**.
+3. In **Tax group code**, select the tax group you created in Step 1, for example `VAT`.
+
+<Image src="/images/settings/tax_product_group_code.png" alt="Tax group code dropdown in Pricing and Costing, showing VAT" zoom={true} />
+
+4. Click **Update** (or **Save** for a new product).
+
+<Info>
+The product's **Tax Setup** tab (2) links the product to a tax group and tax type. See [Product Tabs › Tax Setup](/product/product_tabs#tax-setup).
+</Info>
+
+<Warning>
+If **Tax** is off or **Tax group code** is empty, the product has no tax. It will show without tax on GRNs and sales. Check both when a product's tax looks wrong.
+</Warning>
+
+---
+
+## Step 3: Tax on the GRN
+
+When you add a taxable product to a GRN, its tax group and rate are filled in automatically. You don't need to enter the tax by hand.
+
+Go to **Purchase Management › GRN** and add the items, for example with **Quick Item Addition**.
+
+<Image src="/images/settings/tax_grn_quick_add.png" alt="Quick Item Addition on the GRN, showing Tax Group VAT, Tax 18%, Tax Amount 1,233 and Total 8,083, and the summary with Net Total 8,083" zoom={true} />
+
+### Tax columns on each line (1)
+
+| Column | What it shows | Example |
+|---|---|---|
+| **Tax Group** | The product's tax group. Filled from the product; you can change it on the line if needed. | `VAT` |
+| **Tax %** | The rate from Linked Taxes. | `18.000` |
+| **Tax Amount** | Qty × Unit Price × Tax %. | 1 × 6,850 × 18% = `1,233.000` |
+| **Total** | Line amount plus tax. | 6,850 + 1,233 = `8,083.000` |
+
+### Summary (2)
+
+| Line | What it shows |
+|---|---|
+| **Amount** | Total of all lines before tax |
+| **Tax** | Total tax of all lines |
+| **Discount** | Total discount |
+| **Net Total** | Amount + Tax − Discount |
+
+Click **Add item(s) to transaction** to move the lines to the GRN. The GRN totals (**Total Amount**, **Total Tax Amount**, **Total Net Amount**) include the same tax.
+
+<Info>
+To record a GRN **without** tax (for example, a supplier who doesn't charge VAT), tick **No Tax** on the GRN header. See [GRN](/purchase/grn).
+</Info>
+
+---
+
+## Checklist: tax not showing on the GRN
+
+| Check | Where |
+|---|---|
+| The tax group exists for this **location and division** | Settings › Tax Master › Main Tax Group |
+| The tax group has a rate in **Linked Taxes** | Settings › Tax Master › Linked Taxes |
+| **Tax** is turned on for the product | Product › Options |
+| **Tax group code** is selected on the product | Product › Pricing & Costing |
+| **No Tax** is not ticked on the GRN | GRN header |

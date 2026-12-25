@@ -239,6 +239,16 @@
       ]
     },
     {
+      "group": "Stock Adjustment",
+      "tab": "stock",
+      "pages": [
+        {
+          "title": "Adjustment",
+          "href": "/stock_control/adjustment"
+        }
+      ]
+    },
+    {
       "group": "Accounts Masters",
       "tab": "accounts",
       "pages": [
@@ -277,16 +287,12 @@
       ]
     },
     {
-      "group": "Mycom Setup",
-      "tab": "mycom",
+      "group": "Tax Setup",
+      "tab": "settings",
       "pages": [
         {
-          "title": "Overview",
-          "href": "/MYCOM"
-        },
-        {
-          "title": "Client Creation",
-          "href": "/MYCOM/client_creation"
+          "title": "Create & Apply Tax",
+          "href": "/settings/tax_master"
         }
       ]
     }
@@ -335,11 +341,6 @@
       "id": "settings",
       "title": "Settings",
       "href": "/settings/button_master"
-    },
-    {
-      "id": "mycom",
-      "title": "Mycom Setup",
-      "href": "/MYCOM"
     }
   ]
 }
