@@ -1,0 +1,162 @@
+---
+title: Stock Adjustment
+description: Add or remove stock with a stock adjustment, and how the Direction flag (red and green arrows) decides whether a line is stock IN or stock OUT.
+---
+
+# Stock Adjustment
+
+## Watch the video
+
+<Video src="https://raw.githubusercontent.com/UnaisMYCOM/clouderp-docs/main/docs/videos/S5_Stock_Adjustment.mp4" type="video/mp4" />
+
+A **Stock Adjustment** corrects the stock in Cloud ERP when it does not match what is really on the shelf. Use it for damaged, expired or missing stock (stock **out**) and for found or extra stock (stock **in**). One adjustment can hold both kinds of lines.
+
+<Info>
+**In short:** the **Direction** tick box on each line decides the movement.
+**Unticked = Stock OUT** (red arrow ↑). **Ticked = Stock IN** (green arrow ↓).
+</Info>
+
+---
+
+## Where to find it
+
+Open the module menu at the top of the screen and choose **Adjustment** (under Stock Control), or go to **Stock Control** › **Adjustment**.
+
+The Stock Control menu has: **Count**, **Material Request**, **Stock Transfer**, **Location Distribution**, **Adjustment** and **Reports**.
+
+<Image src="/images/stock_adjustment/adj_01_menu_and_list.png" alt="Stock Control module menu open over the Adjustment list" zoom={true} />
+
+---
+
+## Adjustment List
+
+The list shows every saved adjustment.
+
+| Column | Description |
+| ------ | ----------- |
+| **ADJ Number** | The adjustment number, for example `ADJ-2026-12-000014` |
+| **ADJ Date** | The date of the adjustment |
+| **Location / Sub Location Code** | Where the stock was adjusted |
+| **ADJ Type** | The adjustment type, for example **Goods** |
+| **Remarks** | The reason entered for the adjustment |
+| **Total Amount / Total Tax Amount / Total Net Amount** | Value of all lines |
+| **Created By / Updated By** | Who created and last changed it |
+| **Action** | View, delete and edit icons. See [Action Icons](/purchase/purchase_order#action-icons) |
+
+Use **All**, **Select Column** and **Search by** to filter the list, and **Export to Excel** to download it.
+
+---
+
+## Create an Adjustment
+
+Click **Create Adjustment**.
+
+<Image src="/images/stock_adjustment/adj_02_create.png" alt="New adjustment with the header fields and an empty item grid" zoom={true} />
+
+### Header Section
+
+Fields marked with **\*** are mandatory.
+
+| Field | Description |
+| ----- | ----------- |
+| **SC Process Id** | Optional. Links the adjustment to a stock count. Filled in automatically when you use **Convert to Adjustment** on a [Stock Count](/stock_control/pdt_stock_count/cloud_erp_stock_count) |
+| **Adjustment Date\*** | Today's date by default. Cannot be changed after saving |
+| **Location\*** | The location whose stock is adjusted |
+| **Sub Location Code\*** | The sub location (store, shelf area) inside that location |
+| **Adjustment Type\*** | **Goods** or **Product** |
+| **Remarks** | The reason for the adjustment, for example *Damaged and found stock* |
+
+<Image src="/images/stock_adjustment/adj_03_adjustment_type.png" alt="Adjustment Type list with Goods and Product" zoom={true} />
+
+The summary bar shows **ADJ Total Amount**, **Total Tax Amount** and **Total Net Amount** for all lines.
+
+---
+
+## Adding Items
+
+Items are added the same way as on other documents: **Upload Products** (CSV file), **Quick Add Items**, or **Add**. See [Adding Items to the Invoice](/sales/sales_entry/sales_invoice#adding-items-to-the-invoice).
+
+With **Add**:
+
+1. Click **+ Add** in the item grid. A line form opens.
+2. Set the **Direction** tick box (see below).
+3. Click the search icon next to **Code**, choose **All Items**, type to search, select the product and click **Select**. The **Quantity** column in this window shows the current stock.
+4. Enter the **Quantity**. **Unit Price** comes from the product cost and can be changed.
+5. Click **Save** on the line form. The line moves into the grid.
+
+<Image src="/images/stock_adjustment/adj_04_product_lookup.png" alt="Select a Product window with Apple Juice selected and its current stock quantity" zoom={true} />
+
+| Line field | Description |
+| ---------- | ----------- |
+| **Direction** | Unticked = stock OUT, ticked = stock IN |
+| **Line Number** | Set automatically *(non editable)* |
+| **Code / Description** | The product |
+| **UOM Code** | The unit, for example `NOS` |
+| **Product Type / Tracking Type** | From the product *(non editable)* |
+| **Quantity** | How many units to move. Always enter a **positive** number; the Direction decides in or out |
+| **Unit Price** | Cost per unit used to value the line |
+| **Total Amount / Tax Amount / Net Amount** | Quantity × Unit Price, tax and total |
+
+---
+
+## Direction: Stock IN or Stock OUT
+
+The **Direction** tick box on each line tells Cloud ERP which way the stock moves. The grid then shows a coloured arrow so you can check every line at a glance.
+
+| Direction tick box | Arrow in the grid | Effect on stock | Use it for |
+| ------------------ | ----------------- | --------------- | ---------- |
+| **Unticked** (default) | 🔴 **Red arrow up ↑** | **Stock OUT** — quantity is **taken out** | Damaged, expired, stolen or missing items; count lower than system |
+| **Ticked** | 🟢 **Green arrow down ↓** | **Stock IN** — quantity is **added** | Found items, extra stock; count higher than system |
+
+<Warning>
+A new line starts **unticked**, which means **Stock OUT**. If you want to add stock, tick **Direction** before you save the line. Always check the arrow colour in the grid before you save the adjustment.
+</Warning>
+
+### Stock OUT line (Direction unticked)
+
+<Image src="/images/stock_adjustment/adj_05_line_out.png" alt="Line form with Direction unticked for Apple Juice, quantity 2" zoom={true} />
+
+### Stock IN line (Direction ticked)
+
+<Image src="/images/stock_adjustment/adj_06_line_in.png" alt="Line form with Direction ticked for Ariel Detergent, quantity 2" zoom={true} />
+
+### Checking the grid
+
+<Image src="/images/stock_adjustment/adj_08_grid_red_green.png" alt="Item grid with a red up arrow for Apple Juice (stock out) and a green down arrow for Ariel Detergent (stock in)" zoom={true} />
+
+### Example
+
+Tested in the demo company:
+
+| Line | Product | Direction | Arrow | Qty | Stock before | Stock after |
+| ---- | ------- | --------- | ----- | --- | ------------ | ----------- |
+| 1 | Apple Juice 1 Litre | Unticked | 🔴 ↑ | 2 | -41 | **-43** (2 out) |
+| 2 | Ariel Detergent Powder 2KG | Ticked | 🟢 ↓ | 2 | 19 | **21** (2 in) |
+
+<Note>
+The **ADJ Total Amount** adds up the value of all lines (16.00 + 50.00 = 66.00). It is the total value moved, not in minus out.
+</Note>
+
+To change a line, click its pencil icon; to remove it, click the bin icon.
+
+---
+
+## Save the Adjustment
+
+1. Check the header, the arrows and the quantities.
+2. Click **Save** at the top of the item section.
+
+<Image src="/images/stock_adjustment/adj_07_header_totals.png" alt="Completed adjustment with remarks, totals and two lines ready to save" zoom={true} />
+
+The adjustment gets an **ADJ Number** and appears in the list. The stock is updated straight away.
+
+<Warning>Saving updates the stock immediately. To undo an adjustment, create a new one with the opposite Direction on the same items and quantities.</Warning>
+
+**Clear** removes everything you entered on an unsaved adjustment. **Back** asks you to confirm before leaving an unsaved adjustment.
+
+---
+
+## Related
+
+- [Stock Count from PDT in Cloud ERP](/stock_control/pdt_stock_count/cloud_erp_stock_count): **Convert to Adjustment** creates an adjustment from count variances.
+- [Action Icons](/purchase/purchase_order#action-icons)
