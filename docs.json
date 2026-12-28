@@ -77,6 +77,10 @@
           "href": "/product/product"
         },
         {
+          "title": "Product Image",
+          "href": "/product/product_image"
+        },
+        {
           "title": "Product Tabs",
           "href": "/product/product_tabs"
         }
