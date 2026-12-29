@@ -253,6 +253,16 @@
       ]
     },
     {
+      "group": "Daily Stock",
+      "tab": "stock",
+      "pages": [
+        {
+          "title": "Daily Stock",
+          "href": "/stock_control/daily_stock"
+        }
+      ]
+    },
+    {
       "group": "Accounts Masters",
       "tab": "accounts",
       "pages": [

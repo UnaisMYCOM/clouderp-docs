@@ -1,0 +1,176 @@
+---
+title: Daily Stock
+description: Add the opening stock of items for the day with a Daily Stock entry, by adding lines one by one, with Quick Add Items, or by uploading a CSV file.
+---
+
+# Daily Stock
+
+## Watch the video
+
+<Video src="https://raw.githubusercontent.com/UnaisMYCOM/clouderp-docs/main/docs/videos/ST1_Daily_Stock.mp4" type="video/mp4" />
+
+A **Daily Stock** entry records the opening stock of items for a day, for example items produced in the kitchen that morning. When you save it, the quantities are **added into stock** at the location you are signed in to, at the cost you enter.
+
+<Info>
+**In short:** **Stock Control** › **Daily Stock** › **Create Stock** › add the items with their **Cost** and **Opening Balance** › **Save**.
+</Info>
+
+---
+
+## Where to find it
+
+Go to **Stock Control**, open the **Daily Stock** menu at the top of the screen and choose **Daily Stock**.
+
+The menu also has **Stock Freeze**, **Stock Count**, **Stock Count Process** and **Item Activity**.
+
+<Image src="/images/daily_stock/ds_01_menu.png" alt="Daily Stock menu open at the top of the Stock Control screen" zoom={true} />
+
+---
+
+## Daily Stock List
+
+The list shows every saved entry.
+
+<Image src="/images/daily_stock/ds_01_list.png" alt="Daily Stock list with Create Stock, Upload Stock List and Retrieve" zoom={true} />
+
+| Column | Description |
+| ------ | ----------- |
+| **Doc No** | The entry number, for example `DS-2026-12-000070` |
+| **Entry Date** | The date of the daily stock |
+| **Location** | The location the stock was added to |
+| **Division** | The division (concept) |
+| **Action** | Edit (pencil), delete (bin) and view (eye) |
+
+| Button | What it does |
+| ------ | ------------ |
+| **Create Stock** | Starts a new entry. See [Create a Daily Stock Entry](#create-a-daily-stock-entry) |
+| **Location + date + Retrieve** | Shows the entries for one location and day. Choose **ALL - All locations** to see every location |
+| **Upload Stock List** | Imports the items from a CSV file. See [Upload Stock List](#upload-stock-list) |
+| **Export to Excel** | Downloads the list |
+
+---
+
+## Create a Daily Stock Entry
+
+Click **Create Stock**.
+
+<Image src="/images/daily_stock/ds_02_create.png" alt="New daily stock entry with Entry Date, Location Code and Concept Code" zoom={true} />
+
+### Header Section
+
+| Field | Description |
+| ----- | ----------- |
+| **Entry Date** | Today's date by default. Change it if you are entering the stock for another day |
+| **Location Code** *(non editable)* | The location you are signed in to (top of the screen) |
+| **Concept Code** *(non editable)* | The division you are signed in to |
+
+<Note>
+To add stock for another location, switch the location at the top of the screen **before** you click **Create Stock**.
+</Note>
+
+---
+
+## Adding Items
+
+You can add items in three ways:
+
+| Way | Best for |
+| --- | -------- |
+| **Add To Row** | One item at a time, with all its details |
+| **Quick Add Items** | Several items quickly, in one window |
+| **Upload Stock List** | Many items from a CSV file |
+
+### Add To Row
+
+1. Click **+ Add To Row**. A line form opens.
+2. Click the **search icon** next to **Item Code**.
+
+<Image src="/images/daily_stock/ds_03_line_form.png" alt="Line form with Item Code, Cost and Opening Balance" zoom={true} />
+
+3. In **Select a Product**, type part of the product **code** (or choose **Description** in **Search Column** and type part of the name). The list is empty until you type.
+4. Choose the product and click **Select**. The **Quantity** column shows the current stock.
+
+<Image src="/images/daily_stock/ds_05_selected.png" alt="Select a Product window with Ariel Detergent Powder selected" zoom={true} />
+
+5. **Product Description**, **Tracking Type** and **UOM Code** are filled in for you.
+6. Enter the **Cost** (cost per unit) and the **Opening Balance** (quantity).
+7. Click **Add To Row**. The line moves into the grid.
+
+<Image src="/images/daily_stock/ds_06_line_filled.png" alt="Line form with cost 25 and opening balance 10" zoom={true} />
+
+| Line field | Description |
+| ---------- | ----------- |
+| **Item Code\*** | The product. Use the search icon to find it |
+| **Product Description / Tracking Type / UOM Code** | From the product *(non editable)* |
+| **Cost\*** | Cost per unit. Used to value the stock |
+| **Opening Balance\*** | The quantity to add into stock |
+
+<Image src="/images/daily_stock/ds_07_grid.png" alt="Grid with Ariel Detergent Powder, opening balance 10" zoom={true} />
+
+To change a line, click its **pencil** icon. To remove it, click the **bin** icon.
+
+### Quick Add Items
+
+1. Click **+ Quick Add Items**.
+2. Type in **Search Products** and pick the product from the list. Repeat for more products.
+
+<Image src="/images/daily_stock/ds_08_quick_search.png" alt="Quick Item Addition window searching for Cheddar" zoom={true} />
+
+3. Check the **Cost** and enter the **Qty** for each product. **Stock Quantity** shows the current stock.
+4. Click **Save All**. All the products are added to the grid.
+
+<Image src="/images/daily_stock/ds_09_quick_add.png" alt="Quick Item Addition with Cheddar Cheese, cost 18 and quantity 5" zoom={true} />
+
+---
+
+## Save the Entry
+
+1. Check the items and quantities in the grid.
+2. Click **Save**.
+
+<Image src="/images/daily_stock/ds_10_two_lines.png" alt="Daily stock entry with two items ready to save" zoom={true} />
+
+The entry appears in the list with its number, and the quantities are added into stock.
+
+<Image src="/images/daily_stock/ds_11_saved_list.png" alt="Daily Stock list with the new entry DS-2026-12-000070" zoom={true} />
+
+### Example
+
+Tested in the demo company:
+
+| Line | Product | Cost | Opening Balance | Stock value added |
+| ---- | ------- | ---- | --------------- | ----------------- |
+| 1 | Ariel Detergent Powder 2KG | 25.00 | 10 | 250.00 |
+| 2 | Cheddar Cheese 500G | 18.00 | 5 | 90.00 |
+
+Both lines went into stock as **stock IN** (document type `OB`) at location 001.
+
+---
+
+## View, Print and Audit Trail
+
+Click the **eye** icon on an entry to open it.
+
+<Image src="/images/daily_stock/ds_12_view.png" alt="Saved daily stock entry DS-2026-12-000070 in view mode with Print and Audit Trail" zoom={true} />
+
+- **Print** prints the entry.
+- **Audit Trail** shows who created and changed it.
+- To change a saved entry, click the **pencil** icon in the list, make the change and click **Update**.
+
+---
+
+## Upload Stock List
+
+Use this to add many items at once.
+
+1. On the Daily Stock list, click **Upload Stock List**.
+2. Click **Download Template** and fill in one row per item.
+3. Drag the CSV file into the box, or click **browse from your computer**.
+4. Review the rows. Rows with problems are flagged so you can fix them.
+5. Click **Import File**.
+
+<Image src="/images/daily_stock/ds_13_upload.png" alt="Import daily stock from CSV page with Download Template" zoom={true} />
+
+<Warning>
+Use the downloaded template so every column is in the right place. Only **.csv** files up to **10 MB** are accepted.
+</Warning>
