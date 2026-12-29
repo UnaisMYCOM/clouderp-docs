@@ -1,0 +1,123 @@
+---
+title: Free Items (FOC) in a GRN
+description: Add free of charge items to a Goods Received Note, either free with one item or free for the whole GRN, and how their value is spread over the paid items.
+---
+
+# Free Items (FOC) in a GRN
+
+## Watch the video
+
+<Video src="https://raw.githubusercontent.com/UnaisMYCOM/clouderp-docs/main/docs/videos/P2b_GRN_Free_Items.mp4" type="video/mp4" />
+
+A **free item** (FOC, free of charge) is an item the supplier gives you without charging for it. It has no price on the supplier's invoice, but it still has a value. Cloud ERP takes that value **off the cost of the paid items**, so your stock is valued correctly and the total stock value stays equal to what you paid.
+
+<Info>
+**Two kinds of free item:**
+**Free with one item** — click **Add Free Item** on that paid line. Its value comes off **that line only**.
+**Free for the whole GRN** — click **Add Free Item (Whole GRN)**. Its value is spread over **all paid lines**.
+</Info>
+
+This page continues from [Goods Received Note (GRN)](/purchase/grn). Create the GRN and add the paid items first.
+
+---
+
+## Free with One Item
+
+Use this when the supplier gives a free item with one particular item, for example *buy Ariel, get one Cheddar free*.
+
+1. Add the paid items as usual.
+2. Click **Add Free Item** on the paid line the free item belongs to.
+
+<Image src="/images/grn_free_items/foc_01_paid_lines.png" alt="GRN products with two paid lines, each with an Add Free Item button, and the Add Free Item (Whole GRN) button above" zoom={true} />
+
+3. A free item form opens. There is no transaction type or tag to choose. Click the **search icon** next to **Code**.
+
+<Image src="/images/grn_free_items/foc_02_free_form.png" alt="Free item form with Code, Quantity and MRP" zoom={true} />
+
+4. Choose the free product and click **Select**.
+
+<Image src="/images/grn_free_items/foc_03_pick_product.png" alt="Select a Product window with Cheddar Cheese selected" zoom={true} />
+
+5. Enter the free **Quantity**.
+6. **MRP** is optional. See [How the free item is valued](#how-the-free-item-is-valued).
+7. Click **Add Item Row**.
+
+<Image src="/images/grn_free_items/foc_04_free_filled.png" alt="Free item form with Cheddar Cheese, quantity 1" zoom={true} />
+
+The free item is shown **under its paid line** (click the arrow on the line to open it), with a **green bar** and a **🎁 Free** label.
+
+<Image src="/images/grn_free_items/foc_05_line_free_row.png" alt="Line 1 expanded, showing the free Cheddar Cheese with a green bar and Free label" zoom={true} />
+
+---
+
+## Free for the Whole GRN
+
+Use this when the free item is for the whole delivery, not for one item.
+
+1. Click **Add Free Item (Whole GRN)** above the products table.
+2. Choose the product and enter the **Quantity**, the same way as above.
+3. Click **Add Item Row**.
+
+<Image src="/images/grn_free_items/foc_06_whole_form.png" alt="Free item form for the whole GRN with Apple Juice, quantity 2" zoom={true} />
+
+The item is shown as **its own row**, marked **🎁 Free · Whole GRN**.
+
+<Image src="/images/grn_free_items/foc_07_all_free_rows.png" alt="Products table with a free item under line 1 and a separate Free Whole GRN row" zoom={true} />
+
+<Note>
+You need at least one paid item before you can add a free item for the whole GRN.
+</Note>
+
+---
+
+## Save the GRN
+
+Click **Save** (or **Update** on a saved GRN). Cloud ERP works out the cost of every line when it saves.
+
+<Image src="/images/grn_free_items/foc_08_saved.png" alt="Saved GRN with paid lines and the whole-GRN free item" zoom={true} />
+
+---
+
+## How the Free Item Is Valued
+
+The value of a free item is worked out in this order:
+
+1. **MRP × Quantity**, if an MRP is entered.
+2. Otherwise **Last Net Cost × Quantity** (or average cost) of the item.
+3. If the item has neither, its value is **0**. It comes into stock at zero cost and the paid items keep their full cost.
+
+## How the Cost Is Spread
+
+| Step | What happens |
+| ---- | ------------ |
+| 1 | The value of each **free with one item** line is taken off **its own paid line** |
+| 2 | The value of each **whole GRN** free item is taken off **all paid lines**, in proportion to their value after step 1 |
+| 3 | Free items go into stock **at their own value** |
+
+The total stock value always equals the **GRN amount before VAT**.
+
+### Example
+
+Tested in the demo company (GRN-2026-12-000102):
+
+| Line | Item | Type | Qty | Value before | Stock cost |
+| ---- | ---- | ---- | --- | ------------ | ---------- |
+| 1 | Ariel Detergent Powder 2KG | Paid | 1 | 23.81 | **1.91** |
+| 2 | Cheddar Cheese 500G | Paid | 1 | 18.00 | **5.90** |
+| 3 | Cheddar Cheese 500G | Free with line 1 | 1 | — | **18.00** (last cost 18 × 1) |
+| 4 | Apple Juice 1 Litre | Free, whole GRN | 2 | — | **16.00** (last cost 8 × 2) |
+| | **Total** | | | **41.81** | **41.81** |
+
+How it was worked out:
+
+1. Line 1: 23.81 − 18.00 (its own free Cheddar) = 5.81
+2. The whole-GRN Apple Juice (16.00) is spread over 5.81 + 18.00 = 23.81 → line 1 becomes **1.91**, line 2 becomes **5.90**
+3. 1.91 + 5.90 + 18.00 + 16.00 = **41.81**, the GRN amount before VAT
+
+---
+
+## Changing or Deleting Free Items
+
+- To change a free item, click its **pencil** icon. To remove it, click the **bin** icon.
+- Deleting a paid line also deletes the free items under it.
+- A whole GRN free item is **not** deleted with a paid line. It moves to another paid line. It is deleted only if no paid line is left.

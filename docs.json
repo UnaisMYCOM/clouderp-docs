@@ -199,6 +199,10 @@
           "href": "/purchase/grn"
         },
         {
+          "title": "GRN Free Items (FOC)",
+          "href": "/purchase/grn_free_items"
+        },
+        {
           "title": "Purchase Return",
           "href": "/purchase/purchase_return"
         },
